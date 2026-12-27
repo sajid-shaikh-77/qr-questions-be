@@ -18,4 +18,5 @@ const roomSchema = mongoose.Schema(
         timestamps: true
     }
 );
-export const Room = mongoose.model('model',roomSchema)
+// Preserve the collection created by the original "model" registration.
+export const Room = mongoose.model("Room", roomSchema, "models");

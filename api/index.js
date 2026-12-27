@@ -2,7 +2,7 @@ import app from "../src/app.js"
 import dotenv from 'dotenv'
 import connectDB from "../src/db/index.js"
 dotenv.config({
-    path: './env'
+    path: './.env'
 })
 
 await connectDB()
