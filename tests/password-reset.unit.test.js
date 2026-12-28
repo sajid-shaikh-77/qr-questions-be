@@ -92,7 +92,7 @@ test("SMTP transport requires TLS and disables filesystem and URL access", async
             SMTP_PORT: "465",
             SMTP_USER: "resend",
             SMTP_PASSWORD: "test-api-key",
-            SMTP_FROM: "QR Questions <no-reply@example.com>",
+            SMTP_FROM: "Ask Majlis <no-reply@example.com>",
             FRONTEND_RESET_URL: "https://frontend.example.test/reset"
         },
         transportFactory(options) {
@@ -109,4 +109,5 @@ test("SMTP transport requires TLS and disables filesystem and URL access", async
     assert.equal(transportOptions.disableUrlAccess, true);
     assert.equal(sentMessages.length, 1);
     assert.equal(sentMessages[0].to, "admin@example.com");
+    assert.equal(sentMessages[0].subject, "Your Ask Majlis password was changed");
 });

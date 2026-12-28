@@ -4,6 +4,7 @@ import cors from "cors"
 import { createAuthRouter } from "./routes/auth.routes.js";
 import adminRouter from "./routes/admin.routes.js";
 import questionRouter from "./routes/question.routes.js";
+import { APP_NAME } from "./constant.js";
 
 export const createApp = ({ passwordResetService } = {}) => {
     const app = express();
@@ -26,7 +27,7 @@ export const createApp = ({ passwordResetService } = {}) => {
     app.get("/", (req, res) => {
         res.json({
             success: true,
-            message: "Backend is running"
+            message: `${APP_NAME} backend is running`
         });
     });
 

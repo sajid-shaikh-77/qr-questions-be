@@ -1,12 +1,12 @@
 {
-  "name": "qr-questions-be",
+  "name": "ask-majlis-be",
   "version": "1.0.0",
-  "description": "QR-Code-BE",
+  "description": "Ask Majlis backend",
   "keywords": [
     "backend",
     "node",
     "express",
-    "QR",
+    "Ask Majlis",
     "Questions"
   ],
   "license": "ISC",

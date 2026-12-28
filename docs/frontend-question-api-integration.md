@@ -1,6 +1,6 @@
 # Frontend integration: questions API
 
-This guide covers the question queue endpoints in the QR Questions backend.
+This guide covers the question queue endpoints in the Ask Majlis backend.
 
 ## Base URL and authentication
 

@@ -1,3 +1,5 @@
+import { APP_NAME } from "../constant.js";
+
 const escapeHtml = (value) =>
     value.replace(/[&<>"']/g, (character) => ({
         "&": "&amp;",
@@ -8,7 +10,7 @@ const escapeHtml = (value) =>
     })[character]);
 
 export const passwordResetEmail = ({ resetUrl, expiresInMinutes }) => ({
-    subject: "Reset your password",
+    subject: `Reset your ${APP_NAME} password`,
     text: [
         "We received a request to reset the password for your account.",
         `Use this link within ${expiresInMinutes} minutes:`,
@@ -24,7 +26,7 @@ export const passwordResetEmail = ({ resetUrl, expiresInMinutes }) => ({
 });
 
 export const passwordChangedEmail = () => ({
-    subject: "Your password was changed",
+    subject: `Your ${APP_NAME} password was changed`,
     text: [
         "The password for your account was changed.",
         "If you did not make this change, contact support immediately."
