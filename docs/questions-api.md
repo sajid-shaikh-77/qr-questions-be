@@ -97,7 +97,7 @@ An invalid ID returns `400`, a missing/deleted question returns `404`, and a que
 
 `DELETE /api/v1/admin/questions/:questionId`
 
-This soft-deletes the question by setting `deletedAt`, so it is omitted from both pending and selected lists.
+This permanently removes the question document from MongoDB. It is omitted from both pending and selected lists.
 
 ```http
 DELETE /api/v1/admin/questions/507f1f77bcf86cd799439011

@@ -135,7 +135,7 @@ The response is HTTP `200`; `data` is the updated question, now with `"status": 
 
 ### `DELETE /api/v1/admin/questions/:questionId`
 
-Soft-deletes a question by setting `deletedAt`; it disappears from both queue GET endpoints. It is not physically removed from MongoDB.
+Permanently removes the question document from MongoDB; it disappears from both queue GET endpoints.
 
 ```http
 DELETE /api/v1/admin/questions/507f1f77bcf86cd799439011
