@@ -486,7 +486,7 @@ test("frontend can submit text and mixed questions only to active rooms", { skip
         .expect(400);
 });
 
-test("admin can move a pending question to selected and soft-delete it", { skip: integrationSkip }, async () => {
+test("admin can move a pending question to selected and permanently delete it", { skip: integrationSkip }, async () => {
     const admin = await makeAdmin();
     const room = await Room.create({
         name: "Main room",
@@ -559,7 +559,7 @@ test("admin can move a pending question to selected and soft-delete it", { skip:
     assert.equal(deleted.body.data.id, pendingQuestion._id.toString());
 
     const deletedDocument = await Question.findById(pendingQuestion._id);
-    assert.ok(deletedDocument.deletedAt);
+    assert.equal(deletedDocument, null);
     const finalSelected = await authorized
         .get(selectedQuestionsUrl)
         .set("Authorization", `Bearer ${accessToken}`)

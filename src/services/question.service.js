@@ -89,11 +89,7 @@ export const moveQuestionToSelected = async (questionId) => {
 };
 
 export const deleteQuestion = async (questionId) => {
-    const question = await Question.findOneAndUpdate(
-        { _id: questionId, deletedAt: null },
-        { $set: { deletedAt: new Date() } },
-        { returnDocument: "after" }
-    )
+    const question = await Question.findOneAndDelete({ _id: questionId })
         .select("_id")
         .lean();
 
