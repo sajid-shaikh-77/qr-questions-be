@@ -48,4 +48,7 @@ const questionSchema = new mongoose.Schema(
         timestamps: true
     }
 );
-export const Question = mongoose.model("question", QuestionSchema);
+
+questionSchema.index({ status: 1, deletedAt: 1, createdAt: -1 });
+
+export const Question = mongoose.model("question", questionSchema);

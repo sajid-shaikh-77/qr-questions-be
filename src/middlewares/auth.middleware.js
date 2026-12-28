@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
-import { ApiError } from "../utils/apiErrorHandler";
-import { asyncHandler } from "../utils/asyncHandler";
-import { Admin } from "../models/admin.model";
+import { ApiError } from "../utils/apiErrorHandler.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
+import { Admin } from "../models/admin.model.js";
 
 
 export const verifyJWT = asyncHandler(async (req, res, next) => {
@@ -15,6 +15,9 @@ export const verifyJWT = asyncHandler(async (req, res, next) => {
         if (!admin) {
             throw new ApiError(401, "Invalid Access token");
 
+        }
+        if ((decodedToken.sessionVersion ?? 0) !== (admin.sessionVersion ?? 0)) {
+            throw new ApiError(401, "Invalid Access token");
         }
         req.admin = admin
         next()

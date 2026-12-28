@@ -54,15 +54,13 @@ const registerAdmin = asyncHandler(async (req, res) => {
 
 
 const loginAdmin = asyncHandler(async (req, res) => {
-    console.log("1 enter in Function")
+    debugger
     const { email, password } = req.body
-    console.log("2 🚀 ~ req.body:", req.body)
     if (!email) {
         throw new ApiError(400, "email is required");
     }
 
     const admin = await Admin.findOne({ email })
-    console.log("3 🚀 ~ finding admin:", admin)
 
     if (!admin) {
         throw new ApiError(404, "User not found");
@@ -170,7 +168,22 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
 })
 const changeAdminPassword = asyncHandler(async (req, res) => {
     const { oldPassword, newPassword } = req.body
+    if (typeof oldPassword !== "string" || typeof newPassword !== "string") {
+        throw new ApiError(400, "Current and new passwords are required");
+    }
+    if (
+        newPassword.length < 12 ||
+        Buffer.byteLength(newPassword, "utf8") > 72 ||
+        !/[a-z]/.test(newPassword) ||
+        !/[A-Z]/.test(newPassword) ||
+        !/\d/.test(newPassword)
+    ) {
+        throw new ApiError(400, "New password does not meet the requirements");
+    }
     const admin = await Admin.findById(req?.admin?._id)
+    if (!admin) {
+        throw new ApiError(401, "Admin authentication is required");
+    }
     const isPasswordCorrect = await admin.isPasswordCorrect(oldPassword)
     if (!isPasswordCorrect) {
         throw new ApiError(400, "Invalid old Password");

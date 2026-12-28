@@ -1,0 +1,64 @@
+{
+  "info": {
+    "_postman_id": "56e67417-7dca-49a2-82b9-bd92892b2ea2",
+    "name": "Ask Majlis - Admin Questions",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "accessToken", "value": "paste-admin-access-token" },
+    { "key": "questionId", "value": "paste-question-id" }
+  ],
+  "item": [
+    {
+      "name": "Get all admin questions",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/questions"
+      }
+    },
+    {
+      "name": "Get selected admin question",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/questions/{{questionId}}"
+      }
+    },
+    {
+      "name": "Get selected question list",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/questions/selected"
+      }
+    },
+    {
+      "name": "Move pending question to selected",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/questions/{{questionId}}/select"
+      }
+    },
+    {
+      "name": "Delete question (soft delete)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/questions/{{questionId}}"
+      }
+    }
+  ]
+}

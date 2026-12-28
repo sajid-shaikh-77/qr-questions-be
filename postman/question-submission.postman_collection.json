@@ -1,0 +1,39 @@
+{
+  "info": {
+    "_postman_id": "bd3993c4-e285-4444-91d1-82b784405229",
+    "name": "Ask Majlis - Public Submission",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "room", "value": "room:main" }
+  ],
+  "item": [
+    {
+      "name": "Submit text question",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"room\": \"{{room}}\",\n  \"text\": \"What is your name?\",\n  \"audio\": null\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/v1/questions"
+      }
+    },
+    {
+      "name": "Submit audio question",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"room\": \"{{room}}\",\n  \"text\": null,\n  \"audio\": \"data:audio/webm;base64,AAAA\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/v1/questions"
+      }
+    }
+  ]
+}
